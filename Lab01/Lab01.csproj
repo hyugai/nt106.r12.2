@@ -1,12 +1,48 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-
-  <PropertyGroup>
-    <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows</TargetFramework>
-    <Nullable>enable</Nullable>
-    <EnableWindowsTargeting>true</EnableWindowsTargeting>
-    <UseWindowsForms>true</UseWindowsForms>
-    <ImplicitUsings>enable</ImplicitUsings>
-  </PropertyGroup>
-
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net10.0-windows</TargetFramework>
+        <UseWindowsForms>true</UseWindowsForms>
+        <EnableWindowsTargeting>true</EnableWindowsTargeting>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+    <ItemGroup>
+        <Compile Update="Forms/MainForm.cs">
+            <SubType>Form</SubType>
+        </Compile>
+        <Compile Update="Forms/MainForm.Designer.cs">
+            <DependentUpon>MainForm.cs</DependentUpon>
+        </Compile>
+        <Compile Update="Forms/Bai01/Lab01_Bai01.cs">
+            <SubType>Form</SubType>
+        </Compile>
+        <Compile Update="Forms/Bai01/Lab01_Bai01.Designer.cs">
+            <DependentUpon>Lab01_Bai01.cs</DependentUpon>
+        </Compile>
+        <Compile Update="Forms/Bai02/Lab01_Bai02.cs">
+            <SubType>Form</SubType>
+        </Compile>
+        <Compile Update="Forms/Bai02/Lab01_Bai02.Designer.cs">
+            <DependentUpon>Lab01_Bai02.cs</DependentUpon>
+        </Compile>
+        <Compile Update="Forms/Bai03/Lab01_Bai03.cs">
+            <SubType>Form</SubType>
+        </Compile>
+        <Compile Update="Forms/Bai03/Lab01_Bai03.Designer.cs">
+            <DependentUpon>Lab01_Bai03.cs</DependentUpon>
+        </Compile>
+        <Compile Update="Forms/Bai04/Lab01_Bai04.cs">
+            <SubType>Form</SubType>
+        </Compile>
+        <Compile Update="Forms/Bai04/Lab01_Bai04.Designer.cs">
+            <DependentUpon>Lab01_Bai04.cs</DependentUpon>
+        </Compile>
+        <Compile Update="Forms/Bai05/Lab01_Bai05.cs">
+            <SubType>Form</SubType>
+        </Compile>
+        <Compile Update="Forms/Bai05/Lab01_Bai05.Designer.cs">
+            <DependentUpon>Lab01_Bai05.cs</DependentUpon>
+        </Compile>
+    </ItemGroup>
 </Project>
