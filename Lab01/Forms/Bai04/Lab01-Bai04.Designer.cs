@@ -36,70 +36,101 @@ partial class Lab01_Bai04
         btnClear = new Button();
         btnClose = new Button();
         SuspendLayout();
-
-        lblHeading.Name = "lblHeading";
-        lblHeading.Text = "Factorials, Sums, and Powers";
-        lblHeading.Location = new Point(25, 16);
-        lblHeading.Size = new Size(650, 34);
+        // 
+        // lblHeading
+        // 
         lblHeading.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-
-        lblA.Name = "lblA";
-        lblA.Text = "A:";
+        lblHeading.Location = new Point(25, 16);
+        lblHeading.Name = "lblHeading";
+        lblHeading.Size = new Size(650, 34);
+        lblHeading.TabIndex = 0;
+        lblHeading.Text = "Factorials, Sums, and Powers";
+        // 
+        // lblA
+        // 
         lblA.Location = new Point(35, 77);
-        lblA.Size = new Size(75, 28);
-
-        lblB.Name = "lblB";
-        lblB.Text = "B:";
+        lblA.Name = "lblA";
+        lblA.Size = new Size(54, 28);
+        lblA.TabIndex = 1;
+        lblA.Text = "A:";
+        // 
+        // lblB
+        // 
         lblB.Location = new Point(360, 77);
-        lblB.Size = new Size(75, 28);
-
-        lblResults.Name = "lblResults";
-        lblResults.Text = "RESULTS";
+        lblB.Name = "lblB";
+        lblB.Size = new Size(35, 28);
+        lblB.TabIndex = 2;
+        lblB.Text = "B:";
+        // 
+        // lblResults
+        // 
         lblResults.Location = new Point(25, 171);
+        lblResults.Name = "lblResults";
         lblResults.Size = new Size(650, 25);
-
-        txtA.Name = "txtA";
+        lblResults.TabIndex = 3;
+        lblResults.Text = "RESULTS";
+        // 
+        // txtA
+        // 
         txtA.Location = new Point(95, 76);
-        txtA.Size = new Size(170, 27);
-
-        txtB.Name = "txtB";
+        txtA.Name = "txtA";
+        txtA.Size = new Size(170, 23);
+        txtA.TabIndex = 4;
+        // 
+        // txtB
+        // 
         txtB.Location = new Point(414, 76);
-        txtB.Size = new Size(170, 27);
-
-        txtResults.Name = "txtResults";
+        txtB.Name = "txtB";
+        txtB.Size = new Size(170, 23);
+        txtB.TabIndex = 5;
+        // 
+        // txtResults
+        // 
+        txtResults.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        txtResults.Font = new Font("Consolas", 10F);
         txtResults.Location = new Point(25, 201);
-        txtResults.Size = new Size(700, 290);
         txtResults.Multiline = true;
+        txtResults.Name = "txtResults";
         txtResults.ReadOnly = true;
         txtResults.ScrollBars = ScrollBars.Both;
+        txtResults.Size = new Size(700, 290);
+        txtResults.TabIndex = 6;
         txtResults.WordWrap = false;
-        txtResults.Font = new Font("Consolas", 10F);
-        txtResults.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-
-        btnCalculate.Name = "btnCalculate";
-        btnCalculate.Text = "Calculate";
+        // 
+        // btnCalculate
+        // 
         btnCalculate.Location = new Point(90, 122);
+        btnCalculate.Name = "btnCalculate";
         btnCalculate.Size = new Size(145, 35);
+        btnCalculate.TabIndex = 7;
+        btnCalculate.Text = "Calculate";
         btnCalculate.Click += btnCalculate_Click;
-
-        btnClear.Name = "btnClear";
-        btnClear.Text = "Clear";
+        // 
+        // btnClear
+        // 
         btnClear.Location = new Point(313, 122);
+        btnClear.Name = "btnClear";
         btnClear.Size = new Size(145, 35);
+        btnClear.TabIndex = 8;
+        btnClear.Text = "Clear";
         btnClear.Click += btnClear_Click;
-
-        btnClose.Name = "btnClose";
-        btnClose.Text = "Close";
+        // 
+        // btnClose
+        // 
         btnClose.Location = new Point(536, 122);
+        btnClose.Name = "btnClose";
         btnClose.Size = new Size(145, 35);
+        btnClose.TabIndex = 9;
+        btnClose.Text = "Close";
         btnClose.Click += btnClose_Click;
-
+        // 
+        // Lab01_Bai04
+        // 
         AcceptButton = btnCalculate;
-        CancelButton = btnClose;
+        AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
+        CancelButton = btnClose;
         ClientSize = new Size(750, 514);
-        Text = "Lab01-Bai04";
-        StartPosition = FormStartPosition.CenterParent;
         Controls.Add(lblHeading);
         Controls.Add(lblA);
         Controls.Add(lblB);
@@ -110,6 +141,9 @@ partial class Lab01_Bai04
         Controls.Add(btnCalculate);
         Controls.Add(btnClear);
         Controls.Add(btnClose);
+        Name = "Lab01_Bai04";
+        StartPosition = FormStartPosition.CenterParent;
+        Text = "Lab01-Bai04";
         ResumeLayout(false);
         PerformLayout();
     }

@@ -44,93 +44,127 @@ partial class Lab01_Bai01
         btnClear = new Button();
         btnClose = new Button();
         SuspendLayout();
-
-        lblHeading.Name = "lblHeading";
-        lblHeading.Text = "Find Largest and Smallest";
-        lblHeading.Location = new Point(24, 20);
-        lblHeading.Size = new Size(620, 35);
-        lblHeading.AutoSize = false;
+        // 
+        // lblHeading
+        // 
         lblHeading.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-
+        lblHeading.Location = new Point(24, 20);
+        lblHeading.Name = "lblHeading";
+        lblHeading.Size = new Size(620, 35);
+        lblHeading.TabIndex = 0;
+        lblHeading.Text = "Find Largest and Smallest";
+        // 
+        // lblNumber1
+        // 
+        lblNumber1.Location = new Point(24, 78);
         lblNumber1.Name = "lblNumber1";
+        lblNumber1.Size = new Size(66, 25);
+        lblNumber1.TabIndex = 1;
         lblNumber1.Text = "Number 1:";
-        lblNumber1.Location = new Point(24, 80);
-        lblNumber1.Size = new Size(85, 25);
-        lblNumber1.AutoSize = false;
-
-        lblNumber2.Name = "lblNumber2";
-        lblNumber2.Text = "Number 2:";
+        // 
+        // lblNumber2
+        // 
         lblNumber2.Location = new Point(232, 80);
-        lblNumber2.Size = new Size(85, 25);
-        lblNumber2.AutoSize = false;
-
-        lblNumber3.Name = "lblNumber3";
-        lblNumber3.Text = "Number 3:";
+        lblNumber2.Name = "lblNumber2";
+        lblNumber2.Size = new Size(66, 25);
+        lblNumber2.TabIndex = 2;
+        lblNumber2.Text = "Number 2:";
+        // 
+        // lblNumber3
+        // 
         lblNumber3.Location = new Point(440, 80);
-        lblNumber3.Size = new Size(85, 25);
-        lblNumber3.AutoSize = false;
-
+        lblNumber3.Name = "lblNumber3";
+        lblNumber3.Size = new Size(78, 25);
+        lblNumber3.TabIndex = 3;
+        lblNumber3.Text = "Number 3:";
+        // 
+        // lblLargest
+        // 
+        lblLargest.Location = new Point(57, 223);
         lblLargest.Name = "lblLargest";
-        lblLargest.Text = "Largest:";
-        lblLargest.Location = new Point(78, 225);
         lblLargest.Size = new Size(100, 25);
-        lblLargest.AutoSize = false;
-
+        lblLargest.TabIndex = 4;
+        lblLargest.Text = "Largest:";
+        // 
+        // lblSmallest
+        // 
+        lblSmallest.Location = new Point(354, 221);
         lblSmallest.Name = "lblSmallest";
-        lblSmallest.Text = "Smallest:";
-        lblSmallest.Location = new Point(376, 225);
         lblSmallest.Size = new Size(100, 25);
-        lblSmallest.AutoSize = false;
-
-        txtNumber1.Name = "txtNumber1";
+        lblSmallest.TabIndex = 5;
+        lblSmallest.Text = "Smallest:";
+        // 
+        // txtNumber1
+        // 
         txtNumber1.Location = new Point(108, 78);
-        txtNumber1.Size = new Size(115, 27);
-        txtNumber1.ReadOnly = false;
-
-        txtNumber2.Name = "txtNumber2";
+        txtNumber1.Name = "txtNumber1";
+        txtNumber1.Size = new Size(115, 23);
+        txtNumber1.TabIndex = 6;
+        // 
+        // txtNumber2
+        // 
         txtNumber2.Location = new Point(316, 78);
-        txtNumber2.Size = new Size(115, 27);
-        txtNumber2.ReadOnly = false;
-
-        txtNumber3.Name = "txtNumber3";
+        txtNumber2.Name = "txtNumber2";
+        txtNumber2.Size = new Size(115, 23);
+        txtNumber2.TabIndex = 7;
+        // 
+        // txtNumber3
+        // 
         txtNumber3.Location = new Point(524, 78);
-        txtNumber3.Size = new Size(115, 27);
-        txtNumber3.ReadOnly = false;
-
-        txtLargest.Name = "txtLargest";
+        txtNumber3.Name = "txtNumber3";
+        txtNumber3.Size = new Size(115, 23);
+        txtNumber3.TabIndex = 8;
+        // 
+        // txtLargest
+        // 
         txtLargest.Location = new Point(163, 223);
-        txtLargest.Size = new Size(160, 27);
+        txtLargest.Name = "txtLargest";
         txtLargest.ReadOnly = true;
-
-        txtSmallest.Name = "txtSmallest";
+        txtLargest.Size = new Size(160, 23);
+        txtLargest.TabIndex = 9;
+        // 
+        // txtSmallest
+        // 
         txtSmallest.Location = new Point(460, 223);
-        txtSmallest.Size = new Size(160, 27);
+        txtSmallest.Name = "txtSmallest";
         txtSmallest.ReadOnly = true;
-
-        btnFind.Name = "btnFind";
-        btnFind.Text = "Find";
+        txtSmallest.Size = new Size(160, 23);
+        txtSmallest.TabIndex = 10;
+        // 
+        // btnFind
+        // 
         btnFind.Location = new Point(65, 144);
+        btnFind.Name = "btnFind";
         btnFind.Size = new Size(140, 38);
+        btnFind.TabIndex = 11;
+        btnFind.Text = "Find";
         btnFind.Click += btnFind_Click;
-
-        btnClear.Name = "btnClear";
-        btnClear.Text = "Clear";
+        // 
+        // btnClear
+        // 
         btnClear.Location = new Point(270, 144);
+        btnClear.Name = "btnClear";
         btnClear.Size = new Size(140, 38);
+        btnClear.TabIndex = 12;
+        btnClear.Text = "Clear";
         btnClear.Click += btnClear_Click;
-
-        btnClose.Name = "btnClose";
-        btnClose.Text = "Close";
+        // 
+        // btnClose
+        // 
         btnClose.Location = new Point(475, 144);
+        btnClose.Name = "btnClose";
         btnClose.Size = new Size(140, 38);
+        btnClose.TabIndex = 13;
+        btnClose.Text = "Close";
         btnClose.Click += btnClose_Click;
-
+        // 
+        // Lab01_Bai01
+        // 
         AcceptButton = btnFind;
-        CancelButton = btnClose;
+        AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
+        CancelButton = btnClose;
         ClientSize = new Size(680, 285);
-        Text = "Lab01-Bai01";
-        StartPosition = FormStartPosition.CenterParent;
         Controls.Add(lblHeading);
         Controls.Add(lblNumber1);
         Controls.Add(lblNumber2);
@@ -145,6 +179,9 @@ partial class Lab01_Bai01
         Controls.Add(btnFind);
         Controls.Add(btnClear);
         Controls.Add(btnClose);
+        Name = "Lab01_Bai01";
+        StartPosition = FormStartPosition.CenterParent;
+        Text = "Lab01-Bai01";
         ResumeLayout(false);
         PerformLayout();
     }

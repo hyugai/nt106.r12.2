@@ -11,7 +11,7 @@ public partial class Lab01_Bai05 : Form
     private bool _hasError;
 
     private static string DecimalSeparator =>
-    CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator;
+        CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator;
 
     public Lab01_Bai05()
     {
@@ -153,11 +153,11 @@ public partial class Lab01_Bai05 : Form
     }
 
     private bool TryDisplayedValue(out decimal value) =>
-    decimal.TryParse(txtDisplay.Text, NumberStyles.Number,
-                     CultureInfo.CurrentCulture, out value);
+        decimal.TryParse(txtDisplay.Text, NumberStyles.Number,
+            CultureInfo.CurrentCulture, out value);
 
     private static string Format(decimal value) =>
-    value.ToString("G29", CultureInfo.CurrentCulture);
+        value.ToString("G29", CultureInfo.CurrentCulture);
 
     private void ShowValue(decimal value) => txtDisplay.Text = Format(value);
 
