@@ -28,45 +28,45 @@ partial class Bai01
     /// </summary>
     private void InitializeComponent()
     {
-        button1 = new Button();
-        button2 = new Button();
-        textBox1 = new TextBox();
+        btnReadFile = new Button();
+        btnWriteFile = new Button();
+        txtFileContent = new TextBox();
         SuspendLayout();
         // 
-        // button1
+        // btnReadFile
         // 
-        button1.Location = new Point(12, 12);
-        button1.Name = "button1";
-        button1.Size = new Size(139, 63);
-        button1.TabIndex = 0;
-        button1.Text = "button1";
-        button1.UseVisualStyleBackColor = true;
+        btnReadFile.Location = new Point(12, 12);
+        btnReadFile.Name = "btnReadFile";
+        btnReadFile.Size = new Size(139, 63);
+        btnReadFile.TabIndex = 0;
+        btnReadFile.Text = "btnReadFile";
+        btnReadFile.UseVisualStyleBackColor = true;
         // 
-        // button2
+        // btnWriteFile
         // 
-        button2.Location = new Point(12, 81);
-        button2.Name = "button2";
-        button2.Size = new Size(139, 63);
-        button2.TabIndex = 1;
-        button2.Text = "button2";
-        button2.UseVisualStyleBackColor = true;
+        btnWriteFile.Location = new Point(12, 81);
+        btnWriteFile.Name = "btnWriteFile";
+        btnWriteFile.Size = new Size(139, 63);
+        btnWriteFile.TabIndex = 1;
+        btnWriteFile.Text = "btnWriteFile";
+        btnWriteFile.UseVisualStyleBackColor = true;
         // 
-        // textBox1
+        // txtFileContent
         // 
-        textBox1.Location = new Point(157, 12);
-        textBox1.Multiline = true;
-        textBox1.Name = "textBox1";
-        textBox1.Size = new Size(631, 426);
-        textBox1.TabIndex = 2;
+        txtFileContent.Location = new Point(157, 12);
+        txtFileContent.Multiline = true;
+        txtFileContent.Name = "txtFileContent";
+        txtFileContent.Size = new Size(631, 426);
+        txtFileContent.TabIndex = 2;
         // 
         // Bai01
         // 
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
         ClientSize = new Size(800, 450);
-        Controls.Add(textBox1);
-        Controls.Add(button2);
-        Controls.Add(button1);
+        Controls.Add(txtFileContent);
+        Controls.Add(btnWriteFile);
+        Controls.Add(btnReadFile);
         Name = "Bai01";
         Text = "Bai01";
         ResumeLayout(false);
@@ -75,8 +75,8 @@ partial class Bai01
 
     #endregion
 
-    private Button button1;
-    private Button button2;
-    private TextBox textBox1;
+    private Button btnReadFile;
+    private Button btnWriteFile;
+    private TextBox txtFileContent;
 }
 
