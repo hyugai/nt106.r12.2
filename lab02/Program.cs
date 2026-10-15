@@ -1,4 +1,4 @@
-namespace Lab02;
+namespace lab02;
 
 static class Program
 {
