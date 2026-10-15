@@ -1,6 +1,6 @@
 #!/bin/bash
 
-proj_name="Lab01"
+proj_name="Lab02"
 
 dotnet new winforms -n "${proj_name}"
 
