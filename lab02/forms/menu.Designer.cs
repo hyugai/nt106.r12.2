@@ -38,7 +38,7 @@ partial class Menu
         // btnBai01
         // 
         btnBai01.Location = new Point(205, 71);
-        btnBai01.Name = "Bttn1";
+        btnBai01.Name = "btnBai01";
         btnBai01.Size = new Size(93, 45);
         btnBai01.TabIndex = 0;
         btnBai01.Text = "Bai01";
@@ -48,16 +48,17 @@ partial class Menu
         // btnBai02
         // 
         btnBai02.Location = new Point(330, 71);
-        btnBai02.Name = "Bttn2";
+        btnBai02.Name = "btnBai02";
         btnBai02.Size = new Size(93, 45);
         btnBai02.TabIndex = 1;
         btnBai02.Text = "Bai02";
         btnBai02.UseVisualStyleBackColor = true;
+        btnBai03.Click += btnBai02_Click;
         // 
         // btnBai03
         // 
         btnBai03.Location = new Point(205, 139);
-        btnBai03.Name = "Bttn3";
+        btnBai03.Name = "btnBai03";
         btnBai03.Size = new Size(93, 45);
         btnBai03.TabIndex = 3;
         btnBai03.Text = "Bai03";
@@ -67,7 +68,7 @@ partial class Menu
         // btnBai04
         // 
         btnBai04.Location = new Point(330, 139);
-        btnBai04.Name = "Bttn4";
+        btnBai04.Name = "btnBai04";
         btnBai04.Size = new Size(93, 45);
         btnBai04.TabIndex = 2;
         btnBai04.Text = "Bai04";
@@ -77,11 +78,12 @@ partial class Menu
         // btnBai05
         // 
         btnBai05.Location = new Point(205, 205);
-        btnBai05.Name = "Bttn5";
+        btnBai05.Name = "btnBai05";
         btnBai05.Size = new Size(93, 45);
         btnBai05.TabIndex = 5;
         btnBai05.Text = "Bai05";
         btnBai05.UseVisualStyleBackColor = true;
+        btnBai05.Click += btnBai05_Click;
         // 
         // Menu
         // 
