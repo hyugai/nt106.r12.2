@@ -7,25 +7,25 @@ public partial class Menu : Form
         InitializeComponent();
     }
 
-    private void Bttn1_Click(object sender, EventArgs e)
+    private void btnBai01_Click(object sender, EventArgs e)
     {
 
     }
-    private void Bttn2_Click(object sender, EventArgs e)
+    private void btnBai02_Click(object sender, EventArgs e)
     {
 
     }
-    private void Bttn3_Click(object sender, EventArgs e)
-    {
-
-    }
-
-    private void Bttn4_Click(object sender, EventArgs e)
+    private void btnBai03_Click(object sender, EventArgs e)
     {
 
     }
 
-    private void Bttn5_Click(object sender, EventArgs e)
+    private void btnBai04_Click(object sender, EventArgs e)
+    {
+
+    }
+
+    private void btnBai05_Click(object sender, EventArgs e)
     {
 
     }
