@@ -39,7 +39,7 @@ partial class Bai01
         btnReadFile.Name = "btnReadFile";
         btnReadFile.Size = new Size(139, 63);
         btnReadFile.TabIndex = 0;
-        btnReadFile.Text = "btnReadFile";
+        btnReadFile.Text = "Đọc File";
         btnReadFile.UseVisualStyleBackColor = true;
         // 
         // btnWriteFile
@@ -48,7 +48,7 @@ partial class Bai01
         btnWriteFile.Name = "btnWriteFile";
         btnWriteFile.Size = new Size(139, 63);
         btnWriteFile.TabIndex = 1;
-        btnWriteFile.Text = "btnWriteFile";
+        btnWriteFile.Text = "Ghi File";
         btnWriteFile.UseVisualStyleBackColor = true;
         // 
         // txtFileContent
