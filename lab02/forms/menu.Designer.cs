@@ -47,7 +47,7 @@ partial class Menu
         btnBai01.TabIndex = 0;
         btnBai01.Text = "Bai01";
         btnBai01.UseVisualStyleBackColor = true;
-        btnBai01.Click += btnBai01_Click;
+        btnBai01.Click += BtnBai01_Click;
         // 
         // btnBai02
         // 
@@ -58,6 +58,7 @@ partial class Menu
         btnBai02.TabIndex = 1;
         btnBai02.Text = "Bai02";
         btnBai02.UseVisualStyleBackColor = true;
+        btnBai02.Click += BtnBai02_Click;
         // 
         // btnBai03
         // 
@@ -68,7 +69,7 @@ partial class Menu
         btnBai03.TabIndex = 3;
         btnBai03.Text = "Bai03";
         btnBai03.UseVisualStyleBackColor = true;
-        btnBai03.Click += btnBai03_Click;
+        btnBai03.Click += BtnBai03_Click;
         // 
         // btnBai04
         // 
@@ -79,7 +80,7 @@ partial class Menu
         btnBai04.TabIndex = 2;
         btnBai04.Text = "Bai04";
         btnBai04.UseVisualStyleBackColor = true;
-        btnBai04.Click += btnBai04_Click;
+        btnBai04.Click += BtnBai04_Click;
         // 
         // btnBai05
         // 
@@ -90,7 +91,7 @@ partial class Menu
         btnBai05.TabIndex = 5;
         btnBai05.Text = "Bai05";
         btnBai05.UseVisualStyleBackColor = true;
-        btnBai05.Click += btnBai05_Click;
+        btnBai05.Click += BtnBai05_Click;
         // 
         // flpMenu
         // 
