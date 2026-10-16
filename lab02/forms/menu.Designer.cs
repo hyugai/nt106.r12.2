@@ -33,13 +33,17 @@ partial class Menu
         btnBai03 = new Button();
         btnBai04 = new Button();
         btnBai05 = new Button();
+        flpMenu = new FlowLayoutPanel();
+        pnlContent = new Panel();
+        flpMenu.SuspendLayout();
         SuspendLayout();
         // 
         // btnBai01
         // 
-        btnBai01.Location = new Point(205, 71);
+        btnBai01.Font = new Font("Segoe UI", 12F);
+        btnBai01.Location = new Point(3, 3);
         btnBai01.Name = "btnBai01";
-        btnBai01.Size = new Size(93, 45);
+        btnBai01.Size = new Size(135, 45);
         btnBai01.TabIndex = 0;
         btnBai01.Text = "Bai01";
         btnBai01.UseVisualStyleBackColor = true;
@@ -47,19 +51,20 @@ partial class Menu
         // 
         // btnBai02
         // 
-        btnBai02.Location = new Point(330, 71);
+        btnBai02.Font = new Font("Segoe UI", 12F);
+        btnBai02.Location = new Point(3, 54);
         btnBai02.Name = "btnBai02";
-        btnBai02.Size = new Size(93, 45);
+        btnBai02.Size = new Size(135, 45);
         btnBai02.TabIndex = 1;
         btnBai02.Text = "Bai02";
         btnBai02.UseVisualStyleBackColor = true;
-        btnBai03.Click += btnBai02_Click;
         // 
         // btnBai03
         // 
-        btnBai03.Location = new Point(205, 139);
+        btnBai03.Font = new Font("Segoe UI", 12F);
+        btnBai03.Location = new Point(3, 105);
         btnBai03.Name = "btnBai03";
-        btnBai03.Size = new Size(93, 45);
+        btnBai03.Size = new Size(135, 45);
         btnBai03.TabIndex = 3;
         btnBai03.Text = "Bai03";
         btnBai03.UseVisualStyleBackColor = true;
@@ -67,9 +72,10 @@ partial class Menu
         // 
         // btnBai04
         // 
-        btnBai04.Location = new Point(330, 139);
+        btnBai04.Font = new Font("Segoe UI", 12F);
+        btnBai04.Location = new Point(3, 156);
         btnBai04.Name = "btnBai04";
-        btnBai04.Size = new Size(93, 45);
+        btnBai04.Size = new Size(135, 45);
         btnBai04.TabIndex = 2;
         btnBai04.Text = "Bai04";
         btnBai04.UseVisualStyleBackColor = true;
@@ -77,26 +83,46 @@ partial class Menu
         // 
         // btnBai05
         // 
-        btnBai05.Location = new Point(205, 205);
+        btnBai05.Font = new Font("Segoe UI", 12F);
+        btnBai05.Location = new Point(3, 207);
         btnBai05.Name = "btnBai05";
-        btnBai05.Size = new Size(93, 45);
+        btnBai05.Size = new Size(135, 45);
         btnBai05.TabIndex = 5;
         btnBai05.Text = "Bai05";
         btnBai05.UseVisualStyleBackColor = true;
         btnBai05.Click += btnBai05_Click;
+        // 
+        // flpMenu
+        // 
+        flpMenu.Controls.Add(btnBai01);
+        flpMenu.Controls.Add(btnBai02);
+        flpMenu.Controls.Add(btnBai03);
+        flpMenu.Controls.Add(btnBai04);
+        flpMenu.Controls.Add(btnBai05);
+        flpMenu.Dock = DockStyle.Left;
+        flpMenu.Location = new Point(0, 0);
+        flpMenu.Name = "flpMenu";
+        flpMenu.Size = new Size(145, 450);
+        flpMenu.TabIndex = 6;
+        // 
+        // pnlContent
+        // 
+        pnlContent.Dock = DockStyle.Fill;
+        pnlContent.Location = new Point(145, 0);
+        pnlContent.Name = "pnlContent";
+        pnlContent.Size = new Size(655, 450);
+        pnlContent.TabIndex = 7;
         // 
         // Menu
         // 
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
         ClientSize = new Size(800, 450);
-        Controls.Add(btnBai05);
-        Controls.Add(btnBai03);
-        Controls.Add(btnBai04);
-        Controls.Add(btnBai02);
-        Controls.Add(btnBai01);
+        Controls.Add(pnlContent);
+        Controls.Add(flpMenu);
         Name = "Menu";
         Text = "Menu";
+        flpMenu.ResumeLayout(false);
         ResumeLayout(false);
     }
 
@@ -107,5 +133,7 @@ partial class Menu
     private Button btnBai03;
     private Button btnBai04;
     private Button btnBai05;
+    private FlowLayoutPanel flpMenu;
+    private Panel pnlContent;
 }
 
