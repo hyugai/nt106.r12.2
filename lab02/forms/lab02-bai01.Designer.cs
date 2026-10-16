@@ -35,27 +35,32 @@ partial class Bai01
         // 
         // btnReadFile
         // 
+        btnReadFile.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold);
         btnReadFile.Location = new Point(12, 12);
         btnReadFile.Name = "btnReadFile";
         btnReadFile.Size = new Size(139, 63);
         btnReadFile.TabIndex = 0;
         btnReadFile.Text = "Đọc File";
         btnReadFile.UseVisualStyleBackColor = true;
+        btnReadFile.Click += btnReadFile_Click;
         // 
         // btnWriteFile
         // 
+        btnWriteFile.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold);
         btnWriteFile.Location = new Point(12, 81);
         btnWriteFile.Name = "btnWriteFile";
         btnWriteFile.Size = new Size(139, 63);
         btnWriteFile.TabIndex = 1;
         btnWriteFile.Text = "Ghi File";
         btnWriteFile.UseVisualStyleBackColor = true;
+        btnWriteFile.Click += btnWriteFile_Click;
         // 
         // txtFileContent
         // 
         txtFileContent.Location = new Point(157, 12);
         txtFileContent.Multiline = true;
         txtFileContent.Name = "txtFileContent";
+        txtFileContent.ReadOnly = true;
         txtFileContent.Size = new Size(631, 426);
         txtFileContent.TabIndex = 2;
         // 

@@ -95,6 +95,7 @@ partial class Menu
         // 
         // flpMenu
         // 
+        flpMenu.BorderStyle = BorderStyle.FixedSingle;
         flpMenu.Controls.Add(btnBai01);
         flpMenu.Controls.Add(btnBai02);
         flpMenu.Controls.Add(btnBai03);

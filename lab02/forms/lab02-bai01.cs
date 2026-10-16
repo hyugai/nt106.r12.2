@@ -6,5 +6,15 @@ public partial class Bai01 : Form
     {
         InitializeComponent();
     }
+
+    private void btnReadFile_Click(object sender, EventArgs e)
+    {
+
+    }
+
+    private void btnWriteFile_Click(object sender, EventArgs e)
+    {
+
+    }
 }
 
