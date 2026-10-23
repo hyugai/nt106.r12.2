@@ -31,9 +31,24 @@ public partial class Bai01 : Form
         }
     }
 
-    private void btnWriteFile_Click(object sender, EventArgs e)
+    private async void btnWriteFile_Click(object sender, EventArgs e)
     {
+        try
+        {
+            string desktopPath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
+            string outputPath = Path.Combine(desktopPath, "output.txt");
 
+            Console.WriteLine(desktopPath);
+
+            using var sw = new StreamWriter(outputPath);
+            await sw.WriteAsync(txtFileContent.Text.ToUpper());
+
+            MessageBox.Show("File's saved to: " + outputPath);
+        }
+        catch (IOException error)
+        {
+            MessageBox.Show(error.Message);
+        }
     }
 }
 
