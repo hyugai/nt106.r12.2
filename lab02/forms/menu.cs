@@ -30,7 +30,7 @@ public partial class Menu : Form
     // open Bai02 form
     private void BtnBai02_Click(object sender, EventArgs e)
     {
-
+        AttachChildForm(new Bai02());
     }
 
     // open Bai03 form
