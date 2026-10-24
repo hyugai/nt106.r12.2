@@ -1,6 +1,5 @@
 ﻿using System.Text.RegularExpressions;
 
-// remove white spaces
 static int GetPrecedence(string Op)
 {
     if (Op == "^") return 4;
@@ -10,7 +9,7 @@ static int GetPrecedence(string Op)
     else return 0;
 }
 
-
+// remove white spaces
 static void InfixToPostfix(string infix, ref Queue<string> postfixStack)
 {
     var span = infix.AsSpan();
@@ -69,11 +68,23 @@ static void InfixToPostfix(string infix, ref Queue<string> postfixStack)
 
 }
 
-var postfixStack = new Queue<string>();
-InfixToPostfix("(12 + 4) / 3", ref postfixStack);
-
-while (postfixStack.Count != 0)
+static void CalculatePostfix(ref Queue<string> postfix)
 {
-    Console.Write(postfixStack.Dequeue() + " ");
+    var res = new Stack<int>();
+    var operatorPattern = @"[+\-*/]";
+
+    while (postfix.Count != 0)
+    {
+        var e = postfix.Dequeue();
+
+    }
 }
-Console.WriteLine();
+
+//var postfixStack = new Queue<string>();
+//InfixToPostfix("(12 + 4) / 3", ref postfixStack);
+//
+//while (postfixStack.Count != 0)
+//{
+//    Console.Write(postfixStack.Dequeue() + " ");
+//}
+//Console.WriteLine();
