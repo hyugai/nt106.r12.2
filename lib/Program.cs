@@ -68,23 +68,40 @@ static void InfixToPostfix(string infix, ref Queue<string> postfixStack)
 
 }
 
-static void CalculatePostfix(ref Queue<string> postfix)
+static int CalculatePostfix(ref Queue<string> postfix)
 {
-    var res = new Stack<int>();
+    var resStack = new Stack<int>();
     var operatorPattern = @"[+\-*/]";
 
     while (postfix.Count != 0)
     {
         var e = postfix.Dequeue();
 
+        if (Regex.IsMatch(e, operatorPattern))
+        {
+            var rightOperand = resStack.Pop();
+            var leftOperand = resStack.Pop();
+
+            if (e == "+") resStack.Push(leftOperand + rightOperand);
+            else if (e == "-") resStack.Push(leftOperand - rightOperand);
+            else if (e == "*") resStack.Push(leftOperand * rightOperand);
+            else resStack.Push(leftOperand / rightOperand);
+        }
+        else
+        {
+            resStack.Push(int.Parse(e));
+        }
     }
+
+    return resStack.Pop();
 }
 
-//var postfixStack = new Queue<string>();
-//InfixToPostfix("(12 + 4) / 3", ref postfixStack);
-//
-//while (postfixStack.Count != 0)
+var postfixQueue = new Queue<string>();
+InfixToPostfix("(12 -4)* (5 - 2)", ref postfixQueue);
+Console.WriteLine(CalculatePostfix(ref postfixQueue));
+
+//while (postfixQueue.Count != 0)
 //{
-//    Console.Write(postfixStack.Dequeue() + " ");
+//    Console.Write(postfixQueue.Dequeue() + " ");
 //}
 //Console.WriteLine();

@@ -39,7 +39,7 @@ partial class Bai02
         txtLineCount = new RichTextBox();
         txtWordCount = new RichTextBox();
         txtCharCount = new RichTextBox();
-        txtFileContent = new RichTextBox();
+        txtOutput = new RichTextBox();
         SuspendLayout();
         // 
         // btnReadFile
@@ -143,13 +143,13 @@ partial class Bai02
         txtCharCount.TabIndex = 10;
         txtCharCount.Text = "";
         // 
-        // txtFileContent
+        // txtOutput
         // 
-        txtFileContent.Location = new Point(316, 12);
-        txtFileContent.Name = "txtFileContent";
-        txtFileContent.Size = new Size(478, 426);
-        txtFileContent.TabIndex = 11;
-        txtFileContent.Text = "";
+        txtOutput.Location = new Point(316, 12);
+        txtOutput.Name = "txtOutput";
+        txtOutput.Size = new Size(478, 426);
+        txtOutput.TabIndex = 11;
+        txtOutput.Text = "";
         // 
         // Bai02
         // 
@@ -167,7 +167,7 @@ partial class Bai02
         Controls.Add(lblUrl);
         Controls.Add(lblFileName);
         Controls.Add(btnReadFile);
-        Controls.Add(txtFileContent);
+        Controls.Add(txtOutput);
         Name = "Bai02";
         Text = "Form1";
         ResumeLayout(false);
@@ -187,6 +187,6 @@ partial class Bai02
     private RichTextBox txtLineCount;
     private RichTextBox txtWordCount;
     private RichTextBox txtCharCount;
-    private RichTextBox txtFileContent;
+    private RichTextBox txtOutput;
 }
 
