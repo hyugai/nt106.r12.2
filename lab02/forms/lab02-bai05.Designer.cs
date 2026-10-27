@@ -33,6 +33,9 @@ partial class Bai05
         chFileExtension = new ColumnHeader();
         chFileCreationDate = new ColumnHeader();
         lvwFileExplorer = new ListView();
+        tlpSidebarAndContent = new TableLayoutPanel();
+        btnSelectFolder = new Button();
+        tlpSidebarAndContent.SuspendLayout();
         SuspendLayout();
         // 
         // chFileName
@@ -55,23 +58,51 @@ partial class Bai05
         // 
         lvwFileExplorer.Columns.AddRange(new ColumnHeader[] { chFileName, chFileSize, chFileExtension, chFileCreationDate });
         lvwFileExplorer.Dock = DockStyle.Fill;
+        lvwFileExplorer.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
         lvwFileExplorer.GridLines = true;
-        lvwFileExplorer.Location = new Point(0, 0);
+        lvwFileExplorer.Location = new Point(161, 3);
         lvwFileExplorer.Name = "lvwFileExplorer";
-        lvwFileExplorer.Size = new Size(800, 450);
+        lvwFileExplorer.Size = new Size(636, 444);
         lvwFileExplorer.TabIndex = 0;
         lvwFileExplorer.UseCompatibleStateImageBehavior = false;
         lvwFileExplorer.View = View.Details;
         lvwFileExplorer.Resize += lvwFileExplorer_Resize;
+        // 
+        // tlpSidebarAndContent
+        // 
+        tlpSidebarAndContent.ColumnCount = 2;
+        tlpSidebarAndContent.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 19.75F));
+        tlpSidebarAndContent.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 80.25F));
+        tlpSidebarAndContent.Controls.Add(lvwFileExplorer, 1, 0);
+        tlpSidebarAndContent.Controls.Add(btnSelectFolder, 0, 0);
+        tlpSidebarAndContent.Dock = DockStyle.Fill;
+        tlpSidebarAndContent.Location = new Point(0, 0);
+        tlpSidebarAndContent.Name = "tlpSidebarAndContent";
+        tlpSidebarAndContent.RowCount = 1;
+        tlpSidebarAndContent.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+        tlpSidebarAndContent.Size = new Size(800, 450);
+        tlpSidebarAndContent.TabIndex = 1;
+        // 
+        // btnSelectFolder
+        // 
+        btnSelectFolder.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+        btnSelectFolder.Location = new Point(3, 3);
+        btnSelectFolder.Name = "btnSelectFolder";
+        btnSelectFolder.Size = new Size(152, 56);
+        btnSelectFolder.TabIndex = 1;
+        btnSelectFolder.Text = "Mở thư mục";
+        btnSelectFolder.UseVisualStyleBackColor = true;
+        btnSelectFolder.Click += btnSelectFolder_Click;
         // 
         // Bai05
         // 
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
         ClientSize = new Size(800, 450);
-        Controls.Add(lvwFileExplorer);
+        Controls.Add(tlpSidebarAndContent);
         Name = "Bai05";
         Text = "Bai05";
+        tlpSidebarAndContent.ResumeLayout(false);
         ResumeLayout(false);
     }
 
@@ -82,5 +113,7 @@ partial class Bai05
     private ColumnHeader chFileExtension;
     private ColumnHeader chFileCreationDate;
     private ListView lvwFileExplorer;
+    private TableLayoutPanel tlpSidebarAndContent;
+    private Button btnSelectFolder;
 }
 

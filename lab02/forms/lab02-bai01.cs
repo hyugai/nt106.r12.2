@@ -38,8 +38,6 @@ public partial class Bai01 : Form
             string desktopPath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
             string outputPath = Path.Combine(desktopPath, "output.txt");
 
-            Console.WriteLine(desktopPath);
-
             using var sw = new StreamWriter(outputPath);
             await sw.WriteAsync(txtFileContent.Text.ToUpper());
 

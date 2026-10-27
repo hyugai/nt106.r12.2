@@ -36,18 +36,18 @@ public partial class Menu : Form
     // open Bai03 form
     private void BtnBai03_Click(object sender, EventArgs e)
     {
-
+        AttachChildForm(new Bai03());
     }
 
     // open Bai04 form
     private void BtnBai04_Click(object sender, EventArgs e)
     {
-
+        //AttachChildForm(new Bai04());
     }
 
     // open Bai05 form
     private void BtnBai05_Click(object sender, EventArgs e)
     {
-
+        AttachChildForm(new Bai05());
     }
 }
