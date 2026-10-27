@@ -17,8 +17,48 @@ public partial class Bai04 : Form
         var trimmedMSSV = txtMSSV.Text.Trim();
         var trimmedName = txtName.Text.Trim();
         var trimmedPhoneNumber = txtPhoneNumber.Text.Trim();
-        var parsedMathScore = float.Parse(txtMathScore.Text.Trim());
-        var parsedLiteratureScore = float.Parse(txtLiteratureScore.Text.Trim());
+        if (
+                string.IsNullOrWhiteSpace(trimmedMSSV) ||
+                string.IsNullOrWhiteSpace(trimmedName) ||
+                string.IsNullOrWhiteSpace(trimmedPhoneNumber))
+        {
+            MessageBox.Show("Nhập lại thông tin còn thiếu!");
+            txtMSSV.Clear();
+            txtName.Clear();
+            txtPhoneNumber.Clear();
+
+            txtMSSV.Focus();
+            return;
+        }
+
+        //
+        //var parsedMathScore = float.Parse(txtMathScore.Text.Trim());
+        //var parsedLiteratureScore = float.Parse(txtLiteratureScore.Text.Trim());
+        if (
+                !float.TryParse(txtMathScore.Text.Trim(), out float parsedMathScore) ||
+                float.IsNaN(parsedMathScore) ||
+                float.IsInfinity(parsedMathScore) ||
+                parsedMathScore < 0 ||
+                parsedMathScore > 10
+            )
+        {
+            MessageBox.Show("Điểm nằm trong khoảng từ 0 đến 10!");
+            txtMathScore.Focus();
+            return;
+        }
+
+        // 
+        if (!float.TryParse(txtLiteratureScore.Text.Trim(), out float parsedLiteratureScore) ||
+            float.IsNaN(parsedLiteratureScore) ||
+            float.IsInfinity(parsedLiteratureScore) ||
+            parsedLiteratureScore < 0 ||
+            parsedLiteratureScore > 10
+        )
+        {
+            MessageBox.Show("Điểm nằm trong khoảng từ 0 đến 10!");
+            txtLiteratureScore.Focus();
+            return;
+        }
 
         //
         var studentInfo = new Student(
