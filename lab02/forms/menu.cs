@@ -16,7 +16,7 @@ public partial class Menu : Form
         childForm.Dock = DockStyle.Fill;
 
         pnlContent.Controls.Clear(); // clear current controls of panel (controls of panel, another child form)
-        pnlContent.Controls.Add(childForm); // set panel's controls to one of child form
+        pnlContent.Controls.Add(childForm); // set panel's controls to child's one
 
         childForm.Show();
     }
@@ -42,7 +42,7 @@ public partial class Menu : Form
     // open Bai04 form
     private void BtnBai04_Click(object sender, EventArgs e)
     {
-        //AttachChildForm(new Bai04());
+        AttachChildForm(new Bai04());
     }
 
     // open Bai05 form
