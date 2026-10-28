@@ -5,6 +5,9 @@ lab_name="lab02"
 #cp template "$lab_name"
 #
 #dotnet restore "${lab_name}/${lab_name}.csproj"
-for f in template/*/*; do
-    echo "$f"
-done
+
+find template \
+    -maxdepth 2 \
+    -type f -name 'template*' \
+    -exec sh -c 'for f; do echo $f; done' \
+    _ {} +
