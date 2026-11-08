@@ -6,4 +6,16 @@ public partial class Bai01 : Form
     {
         InitializeComponent();
     }
+
+    private void btnUdpServer_Click(object sender, EventArgs e)
+    {
+        var server = new UdpServerForm();
+        server.Show();
+    }
+
+    private void btnUdpClient_Click(object sender, EventArgs e)
+    {
+        var client = new UdpClientForm();
+        client.Show();
+    }
 }

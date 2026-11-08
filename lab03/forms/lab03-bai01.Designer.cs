@@ -28,12 +28,47 @@ partial class Bai01
     /// </summary>
     private void InitializeComponent()
     {
-        components = new System.ComponentModel.Container();
+        btnUdpServer = new Button();
+        btnUdpClient = new Button();
+        SuspendLayout();
+        // 
+        // btnUdpServer
+        // 
+        btnUdpServer.Font = new Font("Segoe UI", 11.25F);
+        btnUdpServer.Location = new Point(28, 22);
+        btnUdpServer.Name = "btnUdpServer";
+        btnUdpServer.Size = new Size(120, 46);
+        btnUdpServer.TabIndex = 0;
+        btnUdpServer.Text = "UDP Server";
+        btnUdpServer.UseVisualStyleBackColor = true;
+        btnUdpServer.Click += btnUdpServer_Click;
+        // 
+        // btnUdpClient
+        // 
+        btnUdpClient.Font = new Font("Segoe UI", 11.25F);
+        btnUdpClient.Location = new Point(286, 22);
+        btnUdpClient.Name = "btnUdpClient";
+        btnUdpClient.Size = new Size(120, 46);
+        btnUdpClient.TabIndex = 1;
+        btnUdpClient.Text = "UDP Client";
+        btnUdpClient.UseVisualStyleBackColor = true;
+        btnUdpClient.Click += btnUdpClient_Click;
+        // 
+        // Bai01
+        // 
+        AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
         ClientSize = new Size(800, 450);
-        Text = "Form1";
+        Controls.Add(btnUdpClient);
+        Controls.Add(btnUdpServer);
+        Name = "Bai01";
+        Text = "Dashboard";
+        ResumeLayout(false);
     }
 
     #endregion
+
+    private Button btnUdpServer;
+    private Button btnUdpClient;
 }
 

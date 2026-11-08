@@ -1,0 +1,9 @@
+# This marks this folder as the root of your project configuration
+root = true
+
+# Apply these settings to all files (* applies to everything)
+[*]
+end_of_line = lf
+insert_final_newline = true
+charset = utf-8
+
