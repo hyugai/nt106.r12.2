@@ -30,27 +30,12 @@ partial class Menu
     {
         btnBai01 = new Button();
         flpMenu = new FlowLayoutPanel();
+        btnBai02 = new Button();
+        btnBai03 = new Button();
+        btnBai04 = new Button();
         pnlContent = new Panel();
         flpMenu.SuspendLayout();
         SuspendLayout();
-        // 
-        // flpMenu
-        // 
-        flpMenu.BorderStyle = BorderStyle.FixedSingle;
-        flpMenu.Controls.Add(btnBai01);
-        flpMenu.Dock = DockStyle.Left;
-        flpMenu.Location = new Point(0, 0);
-        flpMenu.Name = "flpMenu";
-        flpMenu.Size = new Size(145, 450);
-        flpMenu.TabIndex = 6;
-        // 
-        // pnlContent
-        // 
-        pnlContent.Dock = DockStyle.Fill;
-        pnlContent.Location = new Point(145, 0);
-        pnlContent.Name = "pnlContent";
-        pnlContent.Size = new Size(655, 450);
-        pnlContent.TabIndex = 7;
         // 
         // btnBai01
         // 
@@ -62,6 +47,60 @@ partial class Menu
         btnBai01.Text = "Bài 01";
         btnBai01.UseVisualStyleBackColor = true;
         btnBai01.Click += BtnBai01_Click;
+        // 
+        // flpMenu
+        // 
+        flpMenu.BorderStyle = BorderStyle.FixedSingle;
+        flpMenu.Controls.Add(btnBai01);
+        flpMenu.Controls.Add(btnBai02);
+        flpMenu.Controls.Add(btnBai03);
+        flpMenu.Controls.Add(btnBai04);
+        flpMenu.Dock = DockStyle.Left;
+        flpMenu.Location = new Point(0, 0);
+        flpMenu.Name = "flpMenu";
+        flpMenu.Size = new Size(145, 450);
+        flpMenu.TabIndex = 6;
+        // 
+        // btnBai02
+        // 
+        btnBai02.Font = new Font("Segoe UI", 12F);
+        btnBai02.Location = new Point(3, 54);
+        btnBai02.Name = "btnBai02";
+        btnBai02.Size = new Size(135, 45);
+        btnBai02.TabIndex = 1;
+        btnBai02.Text = "Bài 01";
+        btnBai02.UseVisualStyleBackColor = true;
+        btnBai02.Click += btnBai02_Click;
+        // 
+        // btnBai03
+        // 
+        btnBai03.Font = new Font("Segoe UI", 12F);
+        btnBai03.Location = new Point(3, 105);
+        btnBai03.Name = "btnBai03";
+        btnBai03.Size = new Size(135, 45);
+        btnBai03.TabIndex = 2;
+        btnBai03.Text = "Bài 01";
+        btnBai03.UseVisualStyleBackColor = true;
+        btnBai03.Click += btnBai03_Click;
+        // 
+        // btnBai04
+        // 
+        btnBai04.Font = new Font("Segoe UI", 12F);
+        btnBai04.Location = new Point(3, 156);
+        btnBai04.Name = "btnBai04";
+        btnBai04.Size = new Size(135, 45);
+        btnBai04.TabIndex = 3;
+        btnBai04.Text = "Bài 01";
+        btnBai04.UseVisualStyleBackColor = true;
+        btnBai04.Click += btnBai04_Click;
+        // 
+        // pnlContent
+        // 
+        pnlContent.Dock = DockStyle.Fill;
+        pnlContent.Location = new Point(145, 0);
+        pnlContent.Name = "pnlContent";
+        pnlContent.Size = new Size(655, 450);
+        pnlContent.TabIndex = 7;
         // 
         // Menu
         // 
@@ -82,5 +121,8 @@ partial class Menu
     private Panel pnlContent;
 
     private Button btnBai01;
+    private Button btnBai02;
+    private Button btnBai03;
+    private Button btnBai04;
 }
 
