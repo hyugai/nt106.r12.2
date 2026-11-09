@@ -68,7 +68,7 @@ partial class Menu
         btnBai02.Name = "btnBai02";
         btnBai02.Size = new Size(135, 45);
         btnBai02.TabIndex = 1;
-        btnBai02.Text = "Bài 01";
+        btnBai02.Text = "Bài 02";
         btnBai02.UseVisualStyleBackColor = true;
         btnBai02.Click += btnBai02_Click;
         // 
@@ -79,7 +79,7 @@ partial class Menu
         btnBai03.Name = "btnBai03";
         btnBai03.Size = new Size(135, 45);
         btnBai03.TabIndex = 2;
-        btnBai03.Text = "Bài 01";
+        btnBai03.Text = "Bài 03";
         btnBai03.UseVisualStyleBackColor = true;
         btnBai03.Click += btnBai03_Click;
         // 
@@ -90,7 +90,7 @@ partial class Menu
         btnBai04.Name = "btnBai04";
         btnBai04.Size = new Size(135, 45);
         btnBai04.TabIndex = 3;
-        btnBai04.Text = "Bài 01";
+        btnBai04.Text = "Bài 04";
         btnBai04.UseVisualStyleBackColor = true;
         btnBai04.Click += btnBai04_Click;
         // 

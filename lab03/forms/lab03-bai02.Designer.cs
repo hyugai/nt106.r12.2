@@ -35,11 +35,14 @@ partial class Bai02
         // lvwReceivedMessages
         // 
         lvwReceivedMessages.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        lvwReceivedMessages.FullRowSelect = true;
+        lvwReceivedMessages.HeaderStyle = ColumnHeaderStyle.None;
         lvwReceivedMessages.Location = new Point(12, 69);
         lvwReceivedMessages.Name = "lvwReceivedMessages";
         lvwReceivedMessages.Size = new Size(776, 369);
         lvwReceivedMessages.TabIndex = 0;
         lvwReceivedMessages.UseCompatibleStateImageBehavior = false;
+        lvwReceivedMessages.View = View.Details;
         // 
         // btnListen
         // 
