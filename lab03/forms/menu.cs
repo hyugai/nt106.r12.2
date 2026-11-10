@@ -11,6 +11,14 @@ public partial class Menu : Form
     // attach child form to content panel
     private void AttachChildForm(Form childForm)
     {
+        foreach (Form form in Application.OpenForms.Cast<Form>().ToArray())
+        {
+            if (form == this)
+                continue;
+
+            form.Close();
+        }
+        //
         childForm.TopLevel = false; // form is embeded in panel
         childForm.FormBorderStyle = FormBorderStyle.None;
         childForm.Dock = DockStyle.Fill;
@@ -22,7 +30,7 @@ public partial class Menu : Form
     }
 
     // open Bai01 form
-    private void BtnBai01_Click(object sender, EventArgs e)
+    private void btnBai01_Click(object sender, EventArgs e)
     {
         AttachChildForm(new Bai01());
     }

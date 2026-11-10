@@ -8,7 +8,7 @@ namespace lab03.forms;
 public partial class TcpServerFormBai04 : Form
 {
     private TcpListener? listener;
-    readonly List<TcpClient> connectedClients = [];
+    private readonly List<ClientSession> connectedClients = [];
 
     public TcpServerFormBai04()
     {
@@ -34,12 +34,13 @@ public partial class TcpServerFormBai04 : Form
             {
                 // can continue to next iteration without disposing the connection
                 var client = await listener.AcceptTcpClientAsync();
-                connectedClients.Add(client);
+                var session = new ClientSession(client);
+                connectedClients.Add(session);
 
                 lvwReceivedMessages.Items.Add($"New client connected from {client.Client.RemoteEndPoint}");
 
                 // fire-and-forget ~ can continue to next iteration
-                _ = HandleClientAsync(client);
+                _ = HandleClientAsync(session);
             }
         }
         catch (SocketException ex)
@@ -54,43 +55,92 @@ public partial class TcpServerFormBai04 : Form
     //
     private async Task BroadcastMessageAsync(string message)
     {
-        foreach (var client in connectedClients)
+        foreach (var session in connectedClients.ToArray())
         {
-            using var stWriter = new StreamWriter(client.GetStream(), new UTF8Encoding(false), leaveOpen: true)
+            try
             {
-                AutoFlush = true
-            };
-
-            await stWriter.WriteLineAsync(message);
+                await session.SendAsync(message);
+            }
+            catch (IOException)
+            {
+                // Client may have disconnected
+            }
+            catch (ObjectDisposedException)
+            {
+                // Client already closed
+            }
         }
     }
     //
-    private async Task HandleClientAsync(TcpClient client)
+    private async Task HandleClientAsync(ClientSession session)
     {
+        var client = session.Client;
+        var remoteEndPoint = client.Client.RemoteEndPoint;
+
         try
         {
-            using (client)
-            using (var stReader = new StreamReader(client.GetStream(), Encoding.UTF8))
+            using var stReader = new StreamReader(
+                client.GetStream(),
+                Encoding.UTF8,
+                leaveOpen: true
+            );
+
+            while (true)
             {
-                while (true)
+                var receivedMessage = await stReader.ReadLineAsync();
+
+                if (receivedMessage == null)
+                    break;
+
+                ChatMessage? chatMessage;
+
+                try
                 {
-                    var receivedMessage = await stReader.ReadLineAsync();
-                    if (receivedMessage == null)
-                    {
-                        break;
-                    }
-
-                    var chatMessage = JsonSerializer.Deserialize<ChatMessage>(receivedMessage);
-
-                    lvwReceivedMessages.Items.Add($"{client.Client.RemoteEndPoint}: {chatMessage.Name}: {chatMessage.Message}");
-
-                    await BroadcastMessageAsync(receivedMessage);
+                    chatMessage =
+                        JsonSerializer.Deserialize<ChatMessage>(receivedMessage);
                 }
+                catch (JsonException)
+                {
+                    continue;
+                }
+
+                if (chatMessage == null)
+                    continue;
+
+                lvwReceivedMessages.Items.Add(
+                    $"{remoteEndPoint}: {chatMessage.Name}: {chatMessage.Message}"
+                );
+
+                await BroadcastMessageAsync(receivedMessage);
             }
+        }
+        catch (IOException ex)
+        {
+            if (!IsDisposed && !Disposing)
+            {
+                lvwReceivedMessages.Items.Add(
+                    $"Client error: {ex.Message}"
+                );
+            }
+        }
+        catch (ObjectDisposedException)
+        {
+            // Connection closed
         }
         finally
         {
-            connectedClients.Remove(client);
+            connectedClients.Remove(session);
+
+            session.Client.Dispose();
+            session.Writer.Dispose();
+            session.WriteLock.Dispose();
+
+            if (!IsDisposed && !Disposing)
+            {
+                lvwReceivedMessages.Items.Add(
+                    $"Client disconnected: {remoteEndPoint}"
+                );
+            }
         }
     }
     //

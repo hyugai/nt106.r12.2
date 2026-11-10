@@ -15,34 +15,65 @@ public partial class TcpClientFormBai04 : Form
     {
         InitializeComponent();
 
+        btnSend.Enabled = false;
+
+        // ListView settings
         lvwMessages.View = View.Details;
         lvwMessages.HeaderStyle = ColumnHeaderStyle.None;
         lvwMessages.FullRowSelect = true;
-
         lvwMessages.Columns.Clear();
         lvwMessages.Columns.Add("Messages", lvwMessages.ClientSize.Width);
 
+        // Connect automatically when Form loads
         Load += TcpClientFormBai04_Load;
     }
 
+    // Send message
     private async void btnSend_Click(object sender, EventArgs e)
     {
         if (stWriter == null)
-        {
             return;
-        }
 
-        var chatMessage = new ChatMessage { Name = txtName.Text.Trim(), Message = txtMessage.Text.Trim() };
+        var name = txtName.Text.Trim();
+        var message = txtMessage.Text.Trim();
+
+        if (string.IsNullOrWhiteSpace(name) ||
+            string.IsNullOrWhiteSpace(message))
+            return;
+
+        var chatMessage = new ChatMessage
+        {
+            Name = name,
+            Message = message
+        };
         var json = JsonSerializer.Serialize(chatMessage);
+
+        btnSend.Enabled = false;
 
         try
         {
             await stWriter.WriteLineAsync(json);
+
+            if (IsDisposed || Disposing)
+                return;
+
             txtMessage.Clear();
         }
-        catch (SocketException ex)
+        catch (IOException ex)
         {
-            MessageBox.Show(ex.Message);
+            if (!IsDisposed && !Disposing)
+                MessageBox.Show(ex.Message);
+
+            CloseConnection();
+        }
+        catch (ObjectDisposedException)
+        {
+            CloseConnection();
+        }
+        finally
+        {
+            if (!IsDisposed && !Disposing)
+                btnSend.Enabled = stWriter != null;
         }
     }
     //
@@ -51,49 +82,123 @@ public partial class TcpClientFormBai04 : Form
         try
         {
             await ConnectServerAsync();
+
+            if (IsDisposed || Disposing)
+            {
+                CloseConnection();
+                return;
+            }
+
+            btnSend.Enabled = true;
+
+            // Start receiving messages
             _ = ReceiveMessageAsync();
         }
         catch (SocketException ex)
         {
-            MessageBox.Show(ex.Message);
+            if (!IsDisposed && !Disposing)
+                MessageBox.Show(ex.Message);
+
+            CloseConnection();
+        }
+        catch (ObjectDisposedException)
+        {
+            CloseConnection();
         }
     }
-    //
+
+    // Receive messages from server
     private async Task ReceiveMessageAsync()
     {
         if (stReader == null)
-        {
             return;
-        }
 
-        while (true)
+        try
         {
-            var receivedMessage = await stReader.ReadLineAsync();
-            if (receivedMessage == null)
+            while (true)
             {
-                break;
+                var receivedMessage = await stReader.ReadLineAsync();
+
+                if (receivedMessage == null)
+                    break;
+
+                try
+                {
+                    var chatMessage =
+                        JsonSerializer.Deserialize<ChatMessage>(receivedMessage);
+
+                    if (chatMessage == null)
+                        continue;
+
+                    if (!IsDisposed && !Disposing)
+                    {
+                        lvwMessages.Items.Add(
+                            $"{chatMessage.Name}: {chatMessage.Message}"
+                        );
+                    }
+                }
+                catch (JsonException ex)
+                {
+                    if (!IsDisposed && !Disposing)
+                        MessageBox.Show(ex.Message);
+                }
             }
+        }
+        catch (IOException ex)
+        {
+            if (!IsDisposed && !Disposing)
+                MessageBox.Show(ex.Message);
+        }
+        catch (ObjectDisposedException)
+        {
+            // Connection closed
+        }
+        finally
+        {
+            CloseConnection();
 
-            var chatMessage = JsonSerializer.Deserialize<ChatMessage>(receivedMessage);
-
-            lvwMessages.Items.Add($"{chatMessage.Name}: {chatMessage.Message}");
+            if (!IsDisposed && !Disposing)
+                btnSend.Enabled = false;
         }
     }
-    //
+    // 
     private async Task ConnectServerAsync()
     {
         var ip = IPAddress.Parse("127.0.0.1");
         var port = 8080;
-        var localEndPoint = new IPEndPoint(ip, port);
+        var remoteEndPoint = new IPEndPoint(ip, port);
 
         client = new TcpClient();
 
-        await client.ConnectAsync(localEndPoint);
+        await client.ConnectAsync(remoteEndPoint);
 
-        stReader = new StreamReader(client.GetStream(), Encoding.UTF8);
-        stWriter = new StreamWriter(client.GetStream(), Encoding.UTF8)
+        var stream = client.GetStream();
+
+        stReader = new StreamReader(stream, Encoding.UTF8);
+        stWriter = new StreamWriter(
+            stream,
+            new UTF8Encoding(false),
+            leaveOpen: true
+        )
         {
             AutoFlush = true
         };
     }
+    //
+    private void CloseConnection()
+    {
+        client?.Dispose();
+
+        client = null;
+        stReader = null;
+        stWriter = null;
+    }
+    //
+    protected override void OnFormClosing(FormClosingEventArgs e)
+    {
+        CloseConnection();
+
+        base.OnFormClosing(e);
+    }
 }
+

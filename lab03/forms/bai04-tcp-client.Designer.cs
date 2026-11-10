@@ -42,6 +42,9 @@ partial class TcpClientFormBai04
         lvwMessages.Name = "lvwMessages";
         lvwMessages.Size = new Size(776, 242);
         lvwMessages.TabIndex = 0;
+        lvwMessages.View = View.Details;
+        lvwMessages.HeaderStyle = ColumnHeaderStyle.None;
+        lvwMessages.FullRowSelect = true;
         lvwMessages.UseCompatibleStateImageBehavior = false;
         // 
         // txtName

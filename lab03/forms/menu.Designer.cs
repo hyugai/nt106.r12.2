@@ -46,7 +46,7 @@ partial class Menu
         btnBai01.TabIndex = 0;
         btnBai01.Text = "Bài 01";
         btnBai01.UseVisualStyleBackColor = true;
-        btnBai01.Click += BtnBai01_Click;
+        btnBai01.Click += btnBai01_Click;
         // 
         // flpMenu
         // 
