@@ -1,3 +1,4 @@
+using System.Net;
 using System.Net.Sockets;
 using System.Text;
 
@@ -12,15 +13,38 @@ public partial class UdpClientForm : Form
 
     private async void btnSendMessage_Click(object sender, EventArgs e)
     {
-        using var client = new UdpClient();
+        if (!int.TryParse(txtPort.Text, out var port) || port < 1 || port > 65535)
+        {
+            MessageBox.Show("Enter a port between 1 and 65535.");
+            return;
+        }
 
-        var message = Encoding.UTF8.GetBytes(txtMessage.Text);
+        if (!IPAddress.TryParse(txtIpRemoteHost.Text.Trim(), out var address))
+        {
+            MessageBox.Show("Enter a valid IP address.");
+            return;
+        }
 
-        var port = int.Parse(txtPort.Text);
+        btnSendMessage.Enabled = false;
 
-        await client.SendAsync(message, message.Length, txtIpRemoteHost.Text, port);
+        try
+        {
+            using var client = new UdpClient(address.AddressFamily);
+            var message = Encoding.UTF8.GetBytes(txtMessage.Text);
+            await client.SendAsync(message, new IPEndPoint(address, port));
 
-        txtMessage.Clear();
+            if (!IsDisposed && !Disposing)
+                txtMessage.Clear();
+        }
+        catch (SocketException ex)
+        {
+            if (!IsDisposed && !Disposing)
+                MessageBox.Show($"Could not send message: {ex.Message}");
+        }
+        finally
+        {
+            if (!IsDisposed && !Disposing)
+                btnSendMessage.Enabled = true;
+        }
     }
 }
-

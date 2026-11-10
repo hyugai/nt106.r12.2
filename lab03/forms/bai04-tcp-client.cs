@@ -7,6 +7,7 @@ namespace lab03.forms;
 
 public partial class TcpClientFormBai04 : Form
 {
+    private readonly CancellationTokenSource shutdown = new();
     private TcpClient? client;
     private StreamReader? stReader;
     private StreamWriter? stWriter;
@@ -17,18 +18,15 @@ public partial class TcpClientFormBai04 : Form
 
         btnSend.Enabled = false;
 
-        // ListView settings
         lvwMessages.View = View.Details;
         lvwMessages.HeaderStyle = ColumnHeaderStyle.None;
         lvwMessages.FullRowSelect = true;
         lvwMessages.Columns.Clear();
         lvwMessages.Columns.Add("Messages", lvwMessages.ClientSize.Width);
 
-        // Connect automatically when Form loads
         Load += TcpClientFormBai04_Load;
     }
 
-    // Send message
     private async void btnSend_Click(object sender, EventArgs e)
     {
         if (stWriter == null)
@@ -49,22 +47,26 @@ public partial class TcpClientFormBai04 : Form
         var json = JsonSerializer.Serialize(chatMessage);
 
         btnSend.Enabled = false;
+        var token = shutdown.Token;
 
         try
         {
-            await stWriter.WriteLineAsync(json);
+            await stWriter.WriteLineAsync(json.AsMemory(), token);
 
-            if (IsDisposed || Disposing)
+            if (token.IsCancellationRequested || IsDisposed || Disposing)
                 return;
 
             txtMessage.Clear();
         }
         catch (IOException ex)
         {
-            if (!IsDisposed && !Disposing)
+            if (!token.IsCancellationRequested && !IsDisposed && !Disposing)
                 MessageBox.Show(ex.Message);
 
             CloseConnection();
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
         }
         catch (ObjectDisposedException)
         {
@@ -72,18 +74,19 @@ public partial class TcpClientFormBai04 : Form
         }
         finally
         {
-            if (!IsDisposed && !Disposing)
+            if (!token.IsCancellationRequested && !IsDisposed && !Disposing)
                 btnSend.Enabled = stWriter != null;
         }
     }
-    //
+
     private async void TcpClientFormBai04_Load(object? sender, EventArgs e)
     {
+        var token = shutdown.Token;
         try
         {
-            await ConnectServerAsync();
+            await ConnectServerAsync(token);
 
-            if (IsDisposed || Disposing)
+            if (token.IsCancellationRequested || IsDisposed || Disposing)
             {
                 CloseConnection();
                 return;
@@ -91,15 +94,17 @@ public partial class TcpClientFormBai04 : Form
 
             btnSend.Enabled = true;
 
-            // Start receiving messages
-            _ = ReceiveMessageAsync();
+            _ = ReceiveMessageAsync(token);
         }
         catch (SocketException ex)
         {
-            if (!IsDisposed && !Disposing)
+            if (!token.IsCancellationRequested && !IsDisposed && !Disposing)
                 MessageBox.Show(ex.Message);
 
             CloseConnection();
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
         }
         catch (ObjectDisposedException)
         {
@@ -107,19 +112,19 @@ public partial class TcpClientFormBai04 : Form
         }
     }
 
-    // Receive messages from server
-    private async Task ReceiveMessageAsync()
+    private async Task ReceiveMessageAsync(CancellationToken token)
     {
-        if (stReader == null)
+        var reader = stReader;
+        if (reader == null)
             return;
 
         try
         {
-            while (true)
+            while (!token.IsCancellationRequested)
             {
-                var receivedMessage = await stReader.ReadLineAsync();
+                var receivedMessage = await reader.ReadLineAsync(token);
 
-                if (receivedMessage == null)
+                if (receivedMessage == null || token.IsCancellationRequested)
                     break;
 
                 try
@@ -130,7 +135,7 @@ public partial class TcpClientFormBai04 : Form
                     if (chatMessage == null)
                         continue;
 
-                    if (!IsDisposed && !Disposing)
+                    if (!token.IsCancellationRequested && !IsDisposed && !Disposing)
                     {
                         lvwMessages.Items.Add(
                             $"{chatMessage.Name}: {chatMessage.Message}"
@@ -139,40 +144,44 @@ public partial class TcpClientFormBai04 : Form
                 }
                 catch (JsonException ex)
                 {
-                    if (!IsDisposed && !Disposing)
+                    if (!token.IsCancellationRequested && !IsDisposed && !Disposing)
                         MessageBox.Show(ex.Message);
                 }
             }
         }
         catch (IOException ex)
         {
-            if (!IsDisposed && !Disposing)
+            if (!token.IsCancellationRequested && !IsDisposed && !Disposing)
                 MessageBox.Show(ex.Message);
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
         }
         catch (ObjectDisposedException)
         {
-            // Connection closed
         }
         finally
         {
             CloseConnection();
 
-            if (!IsDisposed && !Disposing)
+            if (!token.IsCancellationRequested && !IsDisposed && !Disposing)
                 btnSend.Enabled = false;
         }
     }
-    // 
-    private async Task ConnectServerAsync()
+
+    private async Task ConnectServerAsync(CancellationToken token)
     {
         var ip = IPAddress.Parse("127.0.0.1");
         var port = 8080;
         var remoteEndPoint = new IPEndPoint(ip, port);
 
-        client = new TcpClient();
+        var connection = new TcpClient();
+        client = connection;
 
-        await client.ConnectAsync(remoteEndPoint);
+        await connection.ConnectAsync(remoteEndPoint, token);
+        token.ThrowIfCancellationRequested();
 
-        var stream = client.GetStream();
+        var stream = connection.GetStream();
 
         stReader = new StreamReader(stream, Encoding.UTF8);
         stWriter = new StreamWriter(
@@ -184,7 +193,7 @@ public partial class TcpClientFormBai04 : Form
             AutoFlush = true
         };
     }
-    //
+
     private void CloseConnection()
     {
         client?.Dispose();
@@ -193,12 +202,20 @@ public partial class TcpClientFormBai04 : Form
         stReader = null;
         stWriter = null;
     }
-    //
+
     protected override void OnFormClosing(FormClosingEventArgs e)
     {
-        CloseConnection();
-
         base.OnFormClosing(e);
+        if (e.Cancel)
+            return;
+
+        shutdown.Cancel();
+        CloseConnection();
+    }
+
+    protected override void OnFormClosed(FormClosedEventArgs e)
+    {
+        shutdown.Dispose();
+        base.OnFormClosed(e);
     }
 }
-

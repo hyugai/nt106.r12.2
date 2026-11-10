@@ -7,152 +7,147 @@ namespace lab03.forms;
 
 public partial class TcpServerFormBai04 : Form
 {
+    private readonly CancellationTokenSource shutdown = new();
     private TcpListener? listener;
     private readonly List<ClientSession> connectedClients = [];
 
     public TcpServerFormBai04()
     {
         InitializeComponent();
-
         lvwReceivedMessages.Columns.Clear();
         lvwReceivedMessages.Columns.Add("Messages", -2);
     }
 
     private async void btnListen_Click(object sender, EventArgs e)
     {
-        //
-        StartListener();
-        if (listener == null)
-        {
-            return;
-        }
+        btnListen.Enabled = false;
+        var token = shutdown.Token;
 
-        //
         try
         {
-            while (true)
+            listener = new TcpListener(IPAddress.Loopback, 8080);
+            listener.Start();
+
+            while (!token.IsCancellationRequested)
             {
-                // can continue to next iteration without disposing the connection
-                var client = await listener.AcceptTcpClientAsync();
+                var client = await listener.AcceptTcpClientAsync(token);
+                if (token.IsCancellationRequested || IsDisposed || Disposing)
+                {
+                    client.Dispose();
+                    break;
+                }
+
                 var session = new ClientSession(client);
                 connectedClients.Add(session);
-
                 lvwReceivedMessages.Items.Add($"New client connected from {client.Client.RemoteEndPoint}");
-
-                // fire-and-forget ~ can continue to next iteration
-                _ = HandleClientAsync(session);
+                _ = HandleClientAsync(session, token);
             }
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+        }
+        catch (ObjectDisposedException) when (token.IsCancellationRequested)
+        {
         }
         catch (SocketException ex)
         {
-            MessageBox.Show(ex.Message);
+            if (!token.IsCancellationRequested && !IsDisposed && !Disposing)
+                MessageBox.Show($"Server error: {ex.Message}");
         }
         finally
         {
-            btnListen.Enabled = true;
+            listener?.Stop();
+            listener = null;
+
+            if (!token.IsCancellationRequested && !IsDisposed && !Disposing)
+                btnListen.Enabled = true;
         }
     }
-    //
-    private async Task BroadcastMessageAsync(string message)
+
+    private async Task BroadcastMessageAsync(string message, CancellationToken token)
     {
         foreach (var session in connectedClients.ToArray())
         {
+            token.ThrowIfCancellationRequested();
             try
             {
-                await session.SendAsync(message);
+                await session.SendAsync(message, token);
             }
-            catch (IOException)
+            catch (Exception ex) when (ex is IOException or ObjectDisposedException)
             {
-                // Client may have disconnected
-            }
-            catch (ObjectDisposedException)
-            {
-                // Client already closed
+                session.Close();
             }
         }
     }
-    //
-    private async Task HandleClientAsync(ClientSession session)
+
+    private async Task HandleClientAsync(ClientSession session, CancellationToken token)
     {
-        var client = session.Client;
-        var remoteEndPoint = client.Client.RemoteEndPoint;
+        var remoteEndPoint = session.Client.Client.RemoteEndPoint;
 
         try
         {
-            using var stReader = new StreamReader(
-                client.GetStream(),
-                Encoding.UTF8,
-                leaveOpen: true
-            );
-
-            while (true)
+            using var reader = new StreamReader(session.Client.GetStream(), Encoding.UTF8, leaveOpen: true);
+            while (!token.IsCancellationRequested)
             {
-                var receivedMessage = await stReader.ReadLineAsync();
-
-                if (receivedMessage == null)
+                var receivedMessage = await reader.ReadLineAsync(token);
+                if (receivedMessage == null || token.IsCancellationRequested || IsDisposed || Disposing)
                     break;
 
                 ChatMessage? chatMessage;
-
                 try
                 {
-                    chatMessage =
-                        JsonSerializer.Deserialize<ChatMessage>(receivedMessage);
+                    chatMessage = JsonSerializer.Deserialize<ChatMessage>(receivedMessage);
                 }
                 catch (JsonException)
                 {
                     continue;
                 }
 
-                if (chatMessage == null)
+                if (chatMessage == null || string.IsNullOrWhiteSpace(chatMessage.Name) ||
+                    string.IsNullOrWhiteSpace(chatMessage.Message))
                     continue;
 
                 lvwReceivedMessages.Items.Add(
-                    $"{remoteEndPoint}: {chatMessage.Name}: {chatMessage.Message}"
-                );
-
-                await BroadcastMessageAsync(receivedMessage);
+                    $"{remoteEndPoint}: {chatMessage.Name}: {chatMessage.Message}");
+                await BroadcastMessageAsync(receivedMessage, token);
             }
         }
-        catch (IOException ex)
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
         {
-            if (!IsDisposed && !Disposing)
-            {
-                lvwReceivedMessages.Items.Add(
-                    $"Client error: {ex.Message}"
-                );
-            }
         }
         catch (ObjectDisposedException)
         {
-            // Connection closed
+        }
+        catch (IOException ex)
+        {
+            if (!token.IsCancellationRequested && !IsDisposed && !Disposing)
+                lvwReceivedMessages.Items.Add($"Client error: {ex.Message}");
         }
         finally
         {
             connectedClients.Remove(session);
+            await session.DisposeAsync();
 
-            session.Client.Dispose();
-            session.Writer.Dispose();
-            session.WriteLock.Dispose();
-
-            if (!IsDisposed && !Disposing)
-            {
-                lvwReceivedMessages.Items.Add(
-                    $"Client disconnected: {remoteEndPoint}"
-                );
-            }
+            if (!token.IsCancellationRequested && !IsDisposed && !Disposing)
+                lvwReceivedMessages.Items.Add($"Client disconnected: {remoteEndPoint}");
         }
     }
-    //
-    private void StartListener()
+
+    protected override void OnFormClosing(FormClosingEventArgs e)
     {
-        btnListen.Enabled = false;
+        base.OnFormClosing(e);
+        if (e.Cancel)
+            return;
 
-        var ip = IPAddress.Parse("127.0.0.1");
-        var port = 8080;
-        var localEndPoint = new IPEndPoint(ip, port);
+        shutdown.Cancel();
+        listener?.Stop();
+        foreach (var session in connectedClients.ToArray())
+            session.Close();
+    }
 
-        listener = new TcpListener(localEndPoint);
-        listener.Start();
+    protected override void OnFormClosed(FormClosedEventArgs e)
+    {
+        shutdown.Dispose();
+        base.OnFormClosed(e);
     }
 }

@@ -6,6 +6,10 @@ namespace lab03.forms;
 
 public partial class Bai02 : Form
 {
+    private readonly CancellationTokenSource shutdown = new();
+    private Socket? serverSocket;
+    private Socket? handler;
+
     public Bai02()
     {
         InitializeComponent();
@@ -18,58 +22,50 @@ public partial class Bai02 : Form
     {
         btnListen.Enabled = false;
 
-        // server socket
-        using var serverSocket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
-
-        // endpoint
+        var token = shutdown.Token;
         var ipAddress = IPAddress.Parse("127.0.0.1");
         var port = 8080;
         var ipEndPoint = new IPEndPoint(ipAddress, port);
 
         try
         {
-            // bind socket to endpoint
+            serverSocket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
             serverSocket.Bind(ipEndPoint);
             serverSocket.Listen(-1);
 
             lvwReceivedMessages.Items.Add($"Telnet running on {ipEndPoint}");
 
-            // handler
-            using var handler = await serverSocket.AcceptAsync();
+            handler = await serverSocket.AcceptAsync(token);
+            if (token.IsCancellationRequested || IsDisposed || Disposing)
+                return;
 
             var buffer = new byte[1024];
             var message = new StringBuilder();
 
-            // receive incoming messages as bytes one by one
-            while (true)
+            while (!token.IsCancellationRequested)
             {
-                // load message to buffer (binary)
-                var numBytesReceived = await handler.ReceiveAsync(buffer, SocketFlags.None);
-                if (numBytesReceived == 0)
+                var numBytesReceived = await handler.ReceiveAsync(buffer.AsMemory(), SocketFlags.None, token);
+                if (numBytesReceived == 0 || token.IsCancellationRequested || IsDisposed || Disposing)
                 {
                     break;
                 }
 
-                // decode bytes
                 var receivedMessages = Encoding.ASCII.GetString(buffer, 0, numBytesReceived);
 
-                // assemble
                 foreach (var c in receivedMessages)
                 {
                     if (c == '\n')
                     {
                         var completeMessage = message.ToString().TrimEnd('\r');
+                        message.Clear();
                         if (!string.IsNullOrWhiteSpace(completeMessage))
                         {
                             lvwReceivedMessages.Items.Add(completeMessage);
 
-                            // close socket
                             if (completeMessage.Equals("exit", StringComparison.OrdinalIgnoreCase))
                             {
                                 return;
                             }
-
-                            message.Clear();
                         }
                     }
                     else
@@ -79,16 +75,43 @@ public partial class Bai02 : Form
                 }
             }
         }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+        }
+        catch (ObjectDisposedException) when (token.IsCancellationRequested)
+        {
+        }
         catch (SocketException ex)
         {
-            MessageBox.Show(ex.Message);
+            if (!token.IsCancellationRequested && !IsDisposed && !Disposing)
+                MessageBox.Show(ex.Message);
         }
         finally
         {
-            serverSocket.Close();
+            handler?.Dispose();
+            handler = null;
+            serverSocket?.Dispose();
+            serverSocket = null;
 
-            btnListen.Enabled = true;
+            if (!token.IsCancellationRequested && !IsDisposed && !Disposing)
+                btnListen.Enabled = true;
         }
     }
-}
 
+    protected override void OnFormClosing(FormClosingEventArgs e)
+    {
+        base.OnFormClosing(e);
+        if (e.Cancel)
+            return;
+
+        shutdown.Cancel();
+        handler?.Dispose();
+        serverSocket?.Dispose();
+    }
+
+    protected override void OnFormClosed(FormClosedEventArgs e)
+    {
+        shutdown.Dispose();
+        base.OnFormClosed(e);
+    }
+}

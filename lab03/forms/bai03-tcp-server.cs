@@ -6,10 +6,13 @@ namespace lab03.forms;
 
 public partial class TcpServerForm : Form
 {
+    private readonly CancellationTokenSource shutdown = new();
+    private TcpListener? listener;
+    private TcpClient? client;
+
     public TcpServerForm()
     {
         InitializeComponent();
-
         lvwReceivedMessages.Columns.Clear();
         lvwReceivedMessages.Columns.Add("Messages", -2);
     }
@@ -17,51 +20,65 @@ public partial class TcpServerForm : Form
     private async void btnListen_Click(object sender, EventArgs e)
     {
         btnListen.Enabled = false;
-
-        // endpoint
-        var ip = IPAddress.Parse("127.0.0.1");
-        var port = 8080;
-        var localEndPoint = new IPEndPoint(ip, port);
-
-        // listen on endpoint
-        var listener = new TcpListener(IPAddress.Any, port);
-        listener.Start();
+        var token = shutdown.Token;
 
         try
         {
-            // establish connection
-            using var client = await listener.AcceptTcpClientAsync();
+            listener = new TcpListener(IPAddress.Any, 8080);
+            listener.Start();
+            lvwReceivedMessages.Items.Add($"Server running on {listener.LocalEndpoint}");
 
-            lvwReceivedMessages.Items.Add($"Server running on {localEndPoint}");
+            client = await listener.AcceptTcpClientAsync(token);
+            if (token.IsCancellationRequested || IsDisposed || Disposing)
+                return;
 
-            // continuously updated stream
-            using var stream = client.GetStream();
-            using var stReader = new StreamReader(stream, Encoding.ASCII);
-
-            while (true)
+            using var reader = new StreamReader(client.GetStream(), Encoding.UTF8);
+            while (!token.IsCancellationRequested)
             {
-                var message = await stReader.ReadLineAsync();
-                if (message == null)
-                {
+                var message = await reader.ReadLineAsync(token);
+                if (message == null || token.IsCancellationRequested || IsDisposed || Disposing)
                     break;
-                }
 
                 lvwReceivedMessages.Items.Add(message);
             }
         }
-        catch (SocketException ex)
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
         {
-            MessageBox.Show(ex.Message);
         }
-        catch (IOException ex)
+        catch (ObjectDisposedException) when (token.IsCancellationRequested)
         {
-            MessageBox.Show(ex.Message);
+        }
+        catch (Exception ex) when (ex is SocketException or IOException)
+        {
+            if (!token.IsCancellationRequested && !IsDisposed && !Disposing)
+                MessageBox.Show($"Server error: {ex.Message}");
         }
         finally
         {
-            listener.Stop();
-            btnListen.Enabled = true;
+            client?.Dispose();
+            client = null;
+            listener?.Stop();
+            listener = null;
+
+            if (!token.IsCancellationRequested && !IsDisposed && !Disposing)
+                btnListen.Enabled = true;
         }
     }
-}
 
+    protected override void OnFormClosing(FormClosingEventArgs e)
+    {
+        base.OnFormClosing(e);
+        if (e.Cancel)
+            return;
+
+        shutdown.Cancel();
+        listener?.Stop();
+        client?.Dispose();
+    }
+
+    protected override void OnFormClosed(FormClosedEventArgs e)
+    {
+        shutdown.Dispose();
+        base.OnFormClosed(e);
+    }
+}

@@ -3,39 +3,59 @@ using System.Text;
 
 namespace lab03.forms;
 
-public class ClientSession
+public class ClientSession : IAsyncDisposable
 {
     public TcpClient Client { get; }
-    public StreamWriter Writer { get; }
-
-    // ensure more than 1 broadcast not writing to the same stream simutaneously
-    public SemaphoreSlim WriteLock { get; } = new(1, 1);
+    private readonly StreamWriter writer;
+    private readonly SemaphoreSlim writeLock = new(1, 1);
+    private bool closed;
 
     public ClientSession(TcpClient client)
     {
         Client = client;
-
-        Writer = new StreamWriter(
-            client.GetStream(),
-            new UTF8Encoding(false),
-            leaveOpen: true
-        )
+        writer = new StreamWriter(client.GetStream(), new UTF8Encoding(false), leaveOpen: true)
         {
             AutoFlush = true
         };
     }
 
-    public async Task SendAsync(string message)
+    public async Task SendAsync(string message, CancellationToken token)
     {
-        await WriteLock.WaitAsync();
-
+        await writeLock.WaitAsync(token);
         try
         {
-            await Writer.WriteLineAsync(message);
+            if (!closed)
+                await writer.WriteLineAsync(message.AsMemory(), token);
         }
         finally
         {
-            WriteLock.Release();
+            writeLock.Release();
+        }
+    }
+
+    public void Close()
+    {
+        closed = true;
+        Client.Dispose();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        Close();
+        await writeLock.WaitAsync();
+        try
+        {
+            await writer.DisposeAsync();
+        }
+        catch (IOException)
+        {
+        }
+        catch (ObjectDisposedException)
+        {
+        }
+        finally
+        {
+            writeLock.Release();
         }
     }
 }
