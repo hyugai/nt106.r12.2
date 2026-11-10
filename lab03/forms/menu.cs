@@ -35,11 +35,11 @@ public partial class Menu : Form
 
     private void btnBai03_Click(object sender, EventArgs e)
     {
-
+        AttachChildForm(new Bai03());
     }
 
     private void btnBai04_Click(object sender, EventArgs e)
     {
-
+        AttachChildForm(new Bai04());
     }
 }
