@@ -1,6 +1,6 @@
-namespace template;
+namespace lab03;
 
-using template.forms;
+using lab03.forms;
 
 static class Program
 {

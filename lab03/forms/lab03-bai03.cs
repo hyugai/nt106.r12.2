@@ -1,4 +1,4 @@
-namespace template.forms;
+namespace lab03.forms;
 
 public partial class Bai03 : Form
 {

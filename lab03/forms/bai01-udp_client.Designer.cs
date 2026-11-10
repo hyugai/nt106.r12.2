@@ -1,4 +1,4 @@
-namespace template.forms;
+namespace lab03.forms;
 
 partial class UdpClientForm
 {

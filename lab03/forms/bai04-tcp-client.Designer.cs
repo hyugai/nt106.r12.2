@@ -1,4 +1,4 @@
-namespace template.forms;
+namespace lab03.forms;
 
 partial class TcpClientFormBai04
 {
@@ -73,18 +73,19 @@ partial class TcpClientFormBai04
         // 
         txtMessage.Location = new Point(12, 319);
         txtMessage.Name = "txtMessage";
-        txtMessage.Size = new Size(171, 23);
+        txtMessage.Size = new Size(225, 23);
         txtMessage.TabIndex = 3;
         // 
         // btnSend
         // 
         btnSend.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        btnSend.Location = new Point(262, 313);
+        btnSend.Location = new Point(258, 312);
         btnSend.Name = "btnSend";
         btnSend.Size = new Size(100, 33);
         btnSend.TabIndex = 5;
         btnSend.Text = "Send";
         btnSend.UseVisualStyleBackColor = true;
+        btnSend.Click += btnSend_Click;
         // 
         // TcpClientFormBai04
         // 
@@ -98,7 +99,7 @@ partial class TcpClientFormBai04
         Controls.Add(txtName);
         Controls.Add(lvwMessages);
         Name = "TcpClientFormBai04";
-        Text = "Form1";
+        Text = "TCP Client";
         ResumeLayout(false);
         PerformLayout();
     }

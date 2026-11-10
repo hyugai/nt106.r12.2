@@ -1,7 +1,7 @@
 using System.Net.Sockets;
 using System.Text;
 
-namespace template.forms;
+namespace lab03.forms;
 
 public partial class UdpClientForm : Form
 {
