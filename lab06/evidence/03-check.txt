@@ -1,0 +1,7 @@
+$ wc -c sample.txt
+32 sample.txt
+$ cat sample.txt
+NT106 Lab 6 - FTP transfer test
+$ sha256sum ftpdata/user/sample.txt sample.txt
+b83f0cfcd5c8b080063d7b787cef086ff60f8d27f8a17ed938add0f14f10aa90  ftpdata/user/sample.txt
+b83f0cfcd5c8b080063d7b787cef086ff60f8d27f8a17ed938add0f14f10aa90  sample.txt

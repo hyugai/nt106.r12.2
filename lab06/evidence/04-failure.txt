@@ -1,0 +1,5 @@
+220 (vsFTPd 3.0.2)
+> USER user
+331 Please specify the password.
+> PASS ********
+530 Login incorrect.
